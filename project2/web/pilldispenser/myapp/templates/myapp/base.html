@@ -1,0 +1,68 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}DOSE REMINDER{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+  <style>
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 200px;
+      background: #173c73ff;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      padding-top: 20px;
+      color: white;
+    }
+   
+    .sidebar a {
+      display: block;
+      padding: 12px 18px;
+      color: white;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .sidebar a:hover {
+      background: #3a3a3a;
+    }
+    .active {
+      background: #0066ff;
+    }
+
+    /* ===== MAIN CONTENT AREA ===== */
+    .main-area {
+      margin-left: 200px;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ============= SIDEBAR ============== -->
+<div class="sidebar">
+  <h3 style="text-align:center; color: #3eb176ff;">MENU</h3>
+
+  <a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}">
+    Home
+  </a>
+
+  <a href="{% url 'settings' %}" class="{% if 'settings' in request.path %}active{% endif %}">
+    Settings
+  </a>
+  <a href="{% url 'history' %}" class="{% if 'history' in request.path %}active{% endif %}">
+    History
+  </a>
+</div>
+
+<!-- ============= MAIN CONTENT ============== -->
+<div class="main-area">
+  {% block content %}
+  {% endblock %}
+</div>
+
+</body>
+</html>

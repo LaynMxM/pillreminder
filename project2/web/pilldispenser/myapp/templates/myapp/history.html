@@ -1,0 +1,63 @@
+{% extends "myapp/base.html" %}
+{% load static %}
+
+{% block title %}DOSE REMINDER / HISTORY{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="header">DOSE HISTORY</div>
+
+    <div class="section-title blue">LAST 10 EVENTS</div>
+
+   
+    <div id="history-wrapper">
+        <table class="history-table">
+            <tr>
+                <th>Time</th>
+                <th>Slot</th>
+                <th>Status</th>
+            </tr>
+
+            {% for h in logs %}
+            <tr>
+                <td>{{ h.when|date:"d/m/Y H:i:s" }}</td>
+                <td>{{ h.slot|upper }}</td>
+                <td>
+                    {% if h.status == "picked" %}
+                        <span class="green-text">Taken</span>
+                    {% else %}
+                        <span class="red-text">Missed</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+
+<script>
+function reloadHistory() {
+    fetch(window.location.href, {
+        headers: { "X-Requested-With": "XMLHttpRequest" }
+    })
+    .then(res => res.text())
+    .then(html => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, "text/html");
+        const newContent = doc.querySelector("#history-wrapper");
+        if (newContent) {
+            document.querySelector("#history-wrapper").innerHTML = newContent.innerHTML;
+        }
+    })
+    .catch(err => console.error("History reload error:", err));
+}
+
+
+setInterval(reloadHistory, 2000);
+</script>
+
+{% endblock %}

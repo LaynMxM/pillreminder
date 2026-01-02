@@ -1,0 +1,146 @@
+{% extends "myapp/base.html" %}
+{% load static %}
+{% block title %}DOSE REMINDER{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">DOSE REMINDER</div>
+
+    <!-- CLOCK -->
+    <div id="clock" class="realclock"></div>
+
+    <!-- STATUS TITLE -->
+    <div class="section-title blue">DOSE STATUS</div>
+
+    <!-- STATUS NOTIFICATION -->
+    <div class="status-noti-box">
+        <h3>STATUS</h3>
+        <p id="status-noti">{{ status_msg }}</p>
+    </div>
+
+    <!-- DOSE STATUS LIST -->
+    <div id="status-area" class="dose-status">
+
+      <div class="dose-row">
+        <span>
+          MORNING DOSE
+          <span class="dose-time">({{ morning_time }})</span>
+        </span>
+        <div id="morning-status"
+            class="status {% if taken_morning %}green{% else %}red{% endif %}">
+        </div>
+      </div>
+
+      <div class="dose-row">
+        <span>
+          NOON DOSE
+          <span class="dose-time">({{ noon_time }})</span>
+        </span>
+        <div id="noon-status"
+            class="status {% if taken_noon %}green{% else %}red{% endif %}">
+        </div>
+      </div>
+
+      <div class="dose-row">
+        <span>
+          NIGHT DOSE
+          <span class="dose-time">({{ night_time }})</span>
+        </span>
+        <div id="night-status"
+            class="status {% if taken_night %}green{% else %}red{% endif %}">
+        </div>
+      </div>
+
+    </div>
+</div>
+
+
+<!-- REFRESH STATUS -->
+<script>
+const API = "/api/schedule/";
+async function refresh() {
+  try {
+    const r = await fetch(API);
+    const j = await r.json();
+
+    document.getElementById('morning-status').style.background =
+      j.taken_morning ? 'green' : 'red';
+
+    document.getElementById('noon-status').style.background =
+      j.taken_noon ? 'green' : 'red';
+
+    document.getElementById('night-status').style.background =
+      j.taken_night ? 'green' : 'red';
+
+  } catch (e) { console.error(e); }
+}
+setInterval(refresh, 3000);
+refresh();
+</script>
+
+
+<!-- CLOCK -->
+<script>
+function updateClock() {
+    var now = new Date();
+
+    var h = String(now.getHours()).padStart(2, '0');
+    var m = String(now.getMinutes()).padStart(2, '0');
+    var s = String(now.getSeconds()).padStart(2, '0');
+
+    var day = String(now.getDate()).padStart(2, '0');
+    var month = String(now.getMonth() + 1).padStart(2, '0');
+    var year = now.getFullYear();
+
+    document.getElementById("clock").innerHTML =
+        `<div style="font-size:26px; font-weight:bold; margin-bottom:3px;">${day}/${month}/${year}</div>
+         <div style="font-size:45px; font-weight:bold; color:#0040ff;">${h}:${m}:${s}</div>`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+
+<!-- SMART STATUS LOGIC -->
+<script>
+const morningTime = "{{ morning_time }}";
+const noonTime    = "{{ noon_time }}";
+const nightTime   = "{{ night_time }}";
+
+let statusText = document.getElementById("status-noti");
+
+function getHM_AMPM() {
+    return new Date().toLocaleTimeString('en-US', { hour12: true, hour:"2-digit", minute:"2-digit" });
+}
+
+function updateStatusMessage() {
+    let nowHM = getHM_AMPM();
+
+    let takenMorning = document.getElementById("morning-status").style.background === "green";
+    let takenNoon = document.getElementById("noon-status").style.background === "green";
+    let takenNight = document.getElementById("night-status").style.background === "green";
+
+    if (morningTime && nowHM === morningTime) {
+        statusText.innerText = takenMorning ? "medicine taken, thank you" : "please take your medicine";
+        return;
+    }
+
+    if (noonTime && nowHM === noonTime) {
+        statusText.innerText = takenNoon ? "medicine taken, thank you" : "please take your medicine";
+        return;
+    }
+
+    if (nightTime && nowHM === nightTime) {
+        statusText.innerText = takenNight ? "medicine taken, thank you" : "please take your medicine";
+        return;
+    }
+
+    statusText.innerText = "waiting for your next dose";
+}
+
+setInterval(updateStatusMessage, 1000);
+</script>
+
+{% endblock %}

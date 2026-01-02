@@ -1,0 +1,165 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f3f3;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Main container */
+.container {
+    width: 800px;
+    margin: auto;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.header {
+    color: #001eff;
+    background: #b6c7e6;
+    padding: 30px;
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* Section titles */
+.section-title {
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.section-title.grey {
+    background: #d1cece;
+}
+
+.section-title.blue {
+    background: #8eb6de;
+}
+
+/* Time setting area */
+.time-setting {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    padding: 12px;
+    align-items: center;
+}
+
+.time-setting input[type="time"] {
+    padding: 8px;
+    font-size: 16px;
+}
+
+.save-btn {
+    padding: 8px 12px;
+}
+
+/* Dose status area */
+.dose-status {
+    padding: 0 0 20px 0;
+}
+
+/* Rows showing dose status */
+.dose-row {
+    display: flex;
+    justify-content: space-between;
+    background: #e8e8e8;
+    padding: 18px 20px;
+    border-bottom: 1px solid #fff;
+    font-weight: bold;
+}
+
+/* Status square */
+.status {
+    width: 100px;
+}
+.dose-time {
+  font-size: 14px;
+  color: #555;
+  margin-left: 8px;
+  font-weight: normal;
+}
+.realclock {
+   
+    text-align: center;
+    color: #0059ff;
+    font-size: 32px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+/*NEXT DOSE*/
+.status-noti-box{
+    text-align: center;
+    color: #d08b00;
+    background: #e8e8e8;
+    padding: 15px 20px;
+    border-left: 5px solid #2b6cb0;
+    border-right: 5px solid #2b6cb0;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.status-noti-box h3 {
+    margin: auto;
+    font-weight: bold;
+}
+
+#status-noti {
+    margin: auto;
+    color: #1a202c;
+    font-size: 20px;
+    font-weight: 600;
+}
+/*history*/
+/* Làm bảng giãn hàng + bo góc + đổ bóng nhẹ */
+.history-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px; /* Tạo khoảng cách giữa các hàng */
+}
+
+/* Header */
+.history-table th {
+    background: #d6e6f7;       /* nền xanh nhạt */
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* Mỗi dòng log dạng card */
+.history-table tr {
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    border-radius: 6px;
+}
+
+/* Cell spacing */
+.history-table td {
+    padding: 12px 14px;
+}
+
+/* Xử lý bo góc */
+.history-table tr td:first-child {
+    border-radius: 6px 0 0 6px;
+}
+.history-table tr td:last-child {
+    border-radius: 0 6px 6px 0;
+}
+#history-wrapper {
+    width: 100%;
+}
+/* Màu trạng thái */
+.green-text {
+    color: #1aa33c;
+    font-weight: bold;
+}
+.red-text {
+    color: #d63333;
+    font-weight: bold;
+}
